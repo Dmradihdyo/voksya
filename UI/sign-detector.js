@@ -612,6 +612,7 @@ window.VoksyaSignDetector = (() => {
     callbacks.onStatus?.(onnxReady ? "AI Isyarat Dual-Model Aktif" : "Hand Tracking Aktif");
 
     let lastVideoTime = -1;
+    let lastHandsReported = false;
     const loop = async () => {
       if (!running) return;
       if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
@@ -636,8 +637,16 @@ window.VoksyaSignDetector = (() => {
             handStreak++;
             frameBuffer.push(feat);
             if (frameBuffer.length > SEQ_LEN) frameBuffer.shift();
+            if (!lastHandsReported) {
+              lastHandsReported = true;
+              callbacks.onHandsPresence?.(true);
+            }
           } else {
             handStreak = 0;
+            if (lastHandsReported && now - lastHandAt > 1000) {
+              lastHandsReported = false;
+              callbacks.onHandsPresence?.(false);
+            }
             if (now - lastHandAt > 450 && frameBuffer.length > 0) {
               frameBuffer = [];
               lastPred = "";
