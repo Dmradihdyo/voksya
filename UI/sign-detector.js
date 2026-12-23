@@ -13,7 +13,7 @@ window.VoksyaSignDetector = (() => {
   const MAX_HOLD_FRAMES = 2;
   const MAX_MATCH_DIST = 0.26;
   const MIN_HANDEDNESS_SCORE = 0.65;
-  const MIN_HAND_STREAK = 3;
+  const MIN_HAND_STREAK = 2;
 
   const HAND_CONNECTIONS = [
     [0, 1], [1, 2], [2, 3], [3, 4],
@@ -580,6 +580,11 @@ window.VoksyaSignDetector = (() => {
         window.ort.InferenceSession.create(`models/bisindo_alpha.onnx?v=${MODEL_VER}`),
         window.ort.InferenceSession.create(`models/bisindo_words.onnx?v=${MODEL_VER}`)
       ]);
+      // Warm-up run agar gerakan pertama langsung responsif tanpa jeda kompilasi WASM
+      await Promise.all([
+        alphaSession.run({ input: new window.ort.Tensor("float32", new Float32Array(ALPHA_DIM), [1, ALPHA_DIM]) }),
+        wordSession.run({ input: new window.ort.Tensor("float32", new Float32Array(SEQ_LEN * WORD_DIM), [1, SEQ_LEN, WORD_DIM]) })
+      ]);
       return true;
     } catch (err) {
       console.warn("Dual ONNX gagal dimuat:", err);
@@ -655,7 +660,7 @@ window.VoksyaSignDetector = (() => {
             }
           }
 
-          if (hasHands && handStreak >= MIN_HAND_STREAK && now - lastInferAt > 110) {
+          if (hasHands && handStreak >= MIN_HAND_STREAK && now - lastInferAt > 65) {
             lastInferAt = now;
             if (onnxReady && alphaSession && wordSession) {
               const t0 = performance.now();
@@ -664,11 +669,11 @@ window.VoksyaSignDetector = (() => {
               let chosenKey = "";
               let chosenIdx = -1;
               let chosenModel = "";
-              let reqK = 3;
+              let reqK = 2;
               let passed = false;
 
-              // 1) Evaluasi KATA terlebih dahulu bila buffer >= 12 (model kata menolak abjad statis & idle)
-              if (frameBuffer.length >= 12) {
+              // 1) Evaluasi KATA terlebih dahulu bila buffer >= 8 (responsif, tetap tahan false-trigger)
+              if (frameBuffer.length >= 8) {
                 const flat = buildSequence30(frameBuffer);
                 const wordInp = buildWordInput(flat);
                 const outW = await wordSession.run({
@@ -682,14 +687,14 @@ window.VoksyaSignDetector = (() => {
                   chosenKey = `W:${wLbl}`;
                   chosenIdx = topIdx;
                   chosenModel = "words";
-                  reqK = 3;
+                  reqK = 2;
                   passed = true;
                 }
               }
 
-              // 2) Bila bukan kata, evaluasi ABJAD statis saat tangan tenang
-              if (!passed && frameBuffer.length >= 6) {
-                const rec = frameBuffer.slice(-6);
+              // 2) Bila bukan kata, evaluasi ABJAD statis saat tangan tenang (mulai dari 4 frame)
+              if (!passed && frameBuffer.length >= 4) {
+                const rec = frameBuffer.slice(-Math.min(6, frameBuffer.length));
                 let fSum = 0;
                 for (let t = 1; t < rec.length; t++) {
                   for (let j = 0; j < 126; j++) fSum += Math.abs(rec[t][j] - rec[t - 1][j]);
@@ -717,7 +722,7 @@ window.VoksyaSignDetector = (() => {
                     chosenKey = `A:${aLbl}`;
                     chosenIdx = topIdx;
                     chosenModel = "alpha";
-                    reqK = 3;
+                    reqK = 2;
                     passed = true;
                   }
                 }
@@ -780,5 +785,13 @@ window.VoksyaSignDetector = (() => {
     failCnt = 0;
   }
 
-  return { start, stop };
+  let preloadPromise = null;
+  function preload() {
+    if (!preloadPromise) {
+      preloadPromise = Promise.all([initMediaPipe(), initOnnx()]).catch(() => {});
+    }
+    return preloadPromise;
+  }
+
+  return { start, stop, preload };
 })();
