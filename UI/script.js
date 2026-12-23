@@ -671,7 +671,8 @@ async function enterMeetingRoom(rawCode = "") {
     onCaption: (payload) => {
       if (!payload?.text) return;
       liveCaptionsBar.hidden = false;
-      captionSpeakerEl.textContent = `${payload.speaker || "Peserta"}:`;
+      const baseName = payload.speaker || "Peserta";
+      captionSpeakerEl.textContent = payload.source === "sign" ? `${baseName} (Isyarat):` : `${baseName}:`;
       captionTextEl.textContent = payload.text;
     },
     onChat: (payload) => {
@@ -1182,8 +1183,8 @@ async function startSignDetection() {
       if (handsVisible) return;
       composedTokens = [];
       lastWord = "";
-      if (bisindoToggleBtn.classList.contains("is-active")) {
-        captionTextEl.textContent = "Siap — lakukan isyarat di depan kamera…";
+      if (bisindoToggleBtn.classList.contains("is-active") && captionSpeakerEl.textContent === `${speakerName} (Isyarat Anda):`) {
+        captionTextEl.textContent = "Siap — lakukan isyarat atau tunggu teks peserta lain…";
       }
     }, 8000);
   }
@@ -1212,7 +1213,7 @@ async function startSignDetection() {
 
     lastWord = token;
     lastWordAt = now;
-    captionSpeakerEl.textContent = `${speakerName}:`;
+    captionSpeakerEl.textContent = `${speakerName} (Isyarat Anda):`;
     captionTextEl.textContent = sentence;
     window.VoksyaRealtime?.broadcastCaption({ speaker: speakerName, text: sentence, source: "sign" });
 
@@ -1221,7 +1222,7 @@ async function startSignDetection() {
   }
 
   if (window.VoksyaSignDetector && camVideoEl) {
-    captionSpeakerEl.textContent = `${speakerName}:`;
+    captionSpeakerEl.textContent = `${speakerName} (Isyarat Anda):`;
     captionTextEl.textContent = "Memuat AI Deteksi Isyarat…";
     const overlayCanvas = document.getElementById("signOverlayCanvas");
 
@@ -1230,8 +1231,8 @@ async function startSignDetection() {
       {
         onStatus: (statusText) => {
           if (badgeText) badgeText.textContent = statusText;
-          if (statusText.includes("Aktif") && composedTokens.length === 0) {
-            captionTextEl.textContent = "Siap — lakukan isyarat di depan kamera…";
+          if (statusText.includes("Aktif") && composedTokens.length === 0 && captionSpeakerEl.textContent === `${speakerName} (Isyarat Anda):`) {
+            captionTextEl.textContent = "Siap — lakukan isyarat atau tunggu teks peserta lain…";
           }
         },
         onHandsPresence: (isPresent) => {
