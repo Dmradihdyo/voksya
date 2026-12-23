@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Voksya — Ruang kelas daring inklusif dengan deteksi Bahasa Isyarat BISINDO Dual-Model ke Teks &amp; Speech-to-Text secara real-time." />
+  <meta name="theme-color" content="#0b57d0" />
+  <title>Voksya — Ruang Kelas Inklusif BISINDO &amp; Speech-to-Text</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Roboto:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <div id="loginView" class="login-screen" hidden>
+    <div class="login-split-layout">
+      <!-- Left Illustration Hero (Shown on Tablet & Desktop) -->
+      <div class="login-hero-pane" aria-hidden="true">
+        <svg class="login-wave-bg" viewBox="0 0 600 800" preserveAspectRatio="none">
+          <path d="M0,0 L460,0 C390,180 540,340 430,540 C360,660 440,740 490,800 L0,800 Z" fill="#0b57d0" />
+          <path d="M0,0 L410,0 C340,190 480,350 370,560 C310,670 380,745 430,800 L0,800 Z" fill="#1a73e8" opacity="0.55" />
+          <circle cx="470" cy="170" r="14" fill="#a8c7fa" opacity="0.7" />
+          <circle cx="515" cy="230" r="8" fill="#c4eed0" opacity="0.85" />
+          <circle cx="440" cy="640" r="12" fill="#fbbc04" opacity="0.8" />
+        </svg>
+
+        <div class="login-hero-content">
+          <div class="login-hero-brand">
+            <svg width="42" height="42" viewBox="0 0 40 40" fill="none">
+              <rect x="3" y="8" width="24" height="24" rx="5" fill="#ffffff" />
+              <path d="M27 15.5l8-6v21l-8-6v-9z" fill="#c4eed0" />
+              <circle cx="15" cy="20" r="5" fill="#0b57d0" />
+            </svg>
+            <span>Voksya</span>
+          </div>
+
+          <h2 class="login-hero-heading">Komunikasi berhasil bagi mereka yang berupaya untuk melakukannya</h2>
+          <p class="login-hero-sub">
+            Komunikasi terbaik lahir dari mendengarkan dengan tenang
+          </p>
+
+          <!-- Decorative Spheres matching Mobile Login Banner -->
+          <svg class="login-hero-svg" viewBox="0 0 360 180" fill="none">
+            <circle cx="62" cy="96" r="52" fill="#dcb75b" />
+            <circle cx="158" cy="116" r="38" fill="#58b882" />
+            <circle cx="222" cy="64" r="24" fill="#a8c7fa" fill-opacity="0.85" />
+            <circle cx="288" cy="108" r="46" fill="#ffffff" fill-opacity="0.2" />
+            <circle cx="288" cy="108" r="26" fill="#58b882" fill-opacity="0.9" />
+            <circle cx="122" cy="48" r="14" fill="#ffffff" fill-opacity="0.35" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Form Card (Full Card on Mobile, Clean Panel on Tablet/Desktop) -->
+      <div class="login-form-pane">
+        <div class="login-card">
+          <div class="login-card-banner">
+            <div class="banner-shape shape-gold" aria-hidden="true"></div>
+            <div class="banner-shape shape-mint" aria-hidden="true"></div>
+            <div class="login-hero-brand login-banner-brand">
+              <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="3" y="8" width="24" height="24" rx="5" fill="#ffffff" />
+                <path d="M27 15.5l8-6v21l-8-6v-9z" fill="#c4eed0" />
+                <circle cx="15" cy="20" r="5" fill="#0b57d0" />
+              </svg>
+              <span>Voksya</span>
+            </div>
+          </div>
+
+          <div class="login-card-body">
+            <h2 class="login-desktop-title" id="authCardTitle">Masuk untuk melanjutkan</h2>
+
+            <div class="auth-mode-tabs" id="authModeTabs" role="tablist" aria-label="Metode akun">
+              <button type="button" class="auth-mode-tab active" data-auth-mode="signin" role="tab" aria-selected="true">
+                Masuk
+              </button>
+              <button type="button" class="auth-mode-tab" data-auth-mode="signup" role="tab" aria-selected="false">
+                Daftar Akun
+              </button>
+            </div>
+
+            <div id="authFeedbackBox" class="auth-feedback-box" role="alert" hidden></div>
+
+            <button type="button" id="googleAuthBtn" class="google-auth-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"/>
+                <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.27v3.11A12 12 0 0 0 12 24z"/>
+                <path fill="#FBBC05" d="M5.27 14.27A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.37-2.27V6.62H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.38l4-3.11z"/>
+                <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.62l4 3.11c.95-2.85 3.6-4.96 6.73-4.96z"/>
+              </svg>
+              <span>Lanjutkan dengan Google</span>
+            </button>
+
+            <div class="login-divider" id="authGoogleDivider"><span>atau dengan email</span></div>
+
+            <form id="manualLoginForm" class="login-form">
+              <input
+                type="email"
+                id="loginGmailInput"
+                class="login-input"
+                placeholder="Alamat email (contoh: nama@gmail.com)"
+                autocomplete="email"
+                required
+              />
+
+              <div id="authSignupFields" class="auth-signup-fields" hidden>
+                <input
+                  type="text"
+                  id="loginNameInput"
+                  class="login-input"
+                  placeholder="Nama lengkap"
+                  autocomplete="name"
+                />
+                <div class="auth-role-picker" role="group" aria-label="Pilih peran">
+                  <button type="button" class="auth-role-option active" data-signup-role="siswa">Siswa</button>
+                  <button type="button" class="auth-role-option" data-signup-role="pengajar">Pengajar</button>
+                </div>
+              </div>
+
+              <div class="login-password-row" id="authPasswordRow">
+                <input
+                  type="password"
+                  id="loginPasswordInput"
+                  class="login-input"
+                  placeholder="Kata sandi (min. 6 karakter)"
+                  autocomplete="current-password"
+                  minlength="6"
+                  required
+                />
+                <button type="button" id="toggleLoginPwdBtn" class="login-eye-btn" aria-label="Tampilkan kata sandi">
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+              </div>
+
+              <div class="auth-forgot-row" id="authForgotRow">
+                <button type="button" id="forgotPwdBtn" class="auth-link-btn">Lupa kata sandi?</button>
+              </div>
+
+              <button type="submit" id="authSubmitBtn" class="login-submit-btn">Masuk</button>
+            </form>
+
+            <form id="passwordRecoveryForm" class="login-form" hidden>
+              <input
+                type="password"
+                id="recoveryNewPwdInput"
+                class="login-input"
+                placeholder="Kata sandi baru (min. 6 karakter)"
+                minlength="6"
+                required
+              />
+              <button type="submit" id="recoverySubmitBtn" class="login-submit-btn">Simpan Kata Sandi Baru</button>
+            </form>
+
+            <p class="login-terms">
+              Dengan masuk, Anda menyetujui Kebijakan Privasi &amp; Ketentuan Layanan Voksya.
+            </p>
+          </div>
+    </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOME DASHBOARD VIEW ==================== -->
+  <div id="homeView">
+    <!-- Minimalist Top Header -->
+    <header class="top-header" role="banner">
+      <div class="header-left">
+        <a href="#" class="brand-link" aria-label="Beranda VOKSYA">
+          <span class="brand-logo" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+              <rect x="3" y="8" width="24" height="24" rx="6" fill="#0b57d0" />
+              <path d="M27 15.5l8-6v21l-8-6v-9z" fill="#58b882" />
+              <circle cx="15" cy="20" r="5" fill="#ffffff" />
+            </svg>
+          </span>
+          <span class="brand-text">Voksya</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- App Shell (Centered Minimalist Canvas) -->
+    <div class="app-shell">
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Meetings Tab View -->
+        <section id="meetingsView" class="content-column">
+          <nav class="date-strip-bar" aria-label="Navigasi tanggal">
+            <div class="date-heading-group">
+              <h2 id="currentDateTitle" class="date-heading">Sab, 5 Des</h2>
+              <div class="calendar-popover-wrapper">
+                <button
+                  id="calendarToggleBtn"
+                  class="icon-btn"
+                  aria-label="Buka kalender"
+                  title="Buka kalender"
+                  aria-expanded="false"
+                >
+                  <span class="material-symbols-outlined">calendar_month</span>
+                </button>
+
+                <div id="calendarPopover" class="calendar-popover" hidden>
+                  <div class="calendar-popover-header">
+                    <span class="calendar-month-label">Desember 2026</span>
+                    <button id="todayChipBtn" class="today-chip">Hari ini</button>
+                  </div>
+                  <div class="calendar-grid-weekdays">
+                    <span>M</span><span>S</span><span>S</span><span>R</span><span>K</span><span>J</span><span>S</span>
+                  </div>
+                  <div class="calendar-grid-days" id="calendarGridDays"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="week-strip">
+              <button id="prevWeekBtn" class="icon-btn" aria-label="Minggu sebelumnya" title="Sebelumnya">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+
+              <div class="week-days" id="weekDaysContainer">
+                <button class="day-pill" data-label="Min, 29 Nov" aria-pressed="false">
+                  <span class="day-name">MIN</span>
+                  <span class="day-num">29</span>
+                </button>
+                <button class="day-pill" data-label="Sen, 30 Nov" aria-pressed="false">
+                  <span class="day-name">SEN</span>
+                  <span class="day-num">30</span>
+                </button>
+                <button class="day-pill" data-label="Sel, 1 Des" aria-pressed="false">
+                  <span class="day-name">SEL</span>
+                  <span class="day-num">1</span>
+                </button>
+                <button class="day-pill" data-label="Rab, 2 Des" aria-pressed="false">
+                  <span class="day-name">RAB</span>
+                  <span class="day-num">2</span>
+                </button>
+                <button class="day-pill" data-label="Kam, 3 Des" aria-pressed="false">
+                  <span class="day-name">KAM</span>
+                  <span class="day-num">3</span>
+                </button>
+                <button class="day-pill" data-label="Jum, 4 Des" aria-pressed="false">
+                  <span class="day-name">JUM</span>
+                  <span class="day-num">4</span>
+                </button>
+                <button class="day-pill active" data-label="Sab, 5 Des" aria-pressed="true">
+                  <span class="day-name">SAB</span>
+                  <span class="day-num">5</span>
+                </button>
+              </div>
+
+              <button id="nextWeekBtn" class="icon-btn" aria-label="Minggu berikutnya" title="Berikutnya">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+          </nav>
+
+        <!-- Scheduled Meetings List -->
+        <div id="scheduledMeetingsList" class="scheduled-list" hidden></div>
+
+        <div class="empty-hero" id="emptyHero">
+            <div class="hero-illustration" aria-hidden="true">
+              <svg width="307" height="164" viewBox="0 0 307 164" fill="none">
+                <defs>
+                  <linearGradient id="pinkBlob" x1="0" y1="85" x2="55" y2="145" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8bbd0" />
+                    <stop offset="100%" stop-color="#f48fb1" />
+                  </linearGradient>
+                  <linearGradient id="mugGrad" x1="78" y1="98" x2="128" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#ffe082" />
+                    <stop offset="100%" stop-color="#ffca28" />
+                  </linearGradient>
+                  <linearGradient id="tabletSide" x1="210" y1="68" x2="245" y2="150" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#f8bbd0" />
+                    <stop offset="100%" stop-color="#f48fb1" />
+                  </linearGradient>
+                </defs>
+                <path d="M98 86c-8-14 14-24 2-38-7-8-22-14-16-26" stroke="#1f1f1f" stroke-width="1.2" stroke-linecap="round" />
+                <path d="M185 52c8-18 22-26 26-8 4 14 26-8 46-24" stroke="#1f1f1f" stroke-width="1.2" stroke-linecap="round" />
+                <circle cx="256" cy="24" r="11" fill="#ffd500" />
+                <path d="M14 144c-3-22 3-52 24-52s26 24 24 52H14z" fill="url(#pinkBlob)" stroke="#1f1f1f" stroke-width="1.2" />
+                <path d="M80 100h42v24c0 12-9 20-21 20s-21-8-21-20v-24z" fill="url(#mugGrad)" stroke="#1f1f1f" stroke-width="1.2" />
+                <path d="M122 106h7a7 7 0 010 14h-7" stroke="#1f1f1f" stroke-width="1.2" />
+                <path d="M138 56l14 90h-9l-10-72 5-18z" fill="#fff176" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M138 56l3 10h-5l2-10z" fill="#1f1f1f" />
+                <path d="M168 62l72 6-14 78-68-8 10-76z" fill="#ffffff" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M240 68l6 2-14 78-6-2 14-78z" fill="url(#tabletSide)" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round" />
+                <rect x="180" y="92" width="24" height="18" rx="3" fill="none" stroke="#1f1f1f" stroke-width="1.2" />
+                <path d="M204 97l12-7v22l-12-7v-8z" fill="none" stroke="#1f1f1f" stroke-width="1.2" stroke-linejoin="round" />
+                <line x1="12" y1="146" x2="292" y2="146" stroke="#1f1f1f" stroke-width="1.2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <h2 class="hero-title" id="heroTitle">Tidak ada kelas yang dijadwalkan untuk hari ini</h2>
+            <p class="hero-subtitle">Jadwalkan kelas atau mulai sesi pembelajaran baru</p>
+
+            <div class="dropdown-wrapper hero-cta-wrapper">
+              <button
+                id="heroNewBtn"
+                class="hero-cta-btn"
+                aria-label="Rapat baru"
+                aria-haspopup="menu"
+                aria-expanded="false"
+              >
+                <span class="material-symbols-outlined" aria-hidden="true">video_call</span>
+                <span>Baru</span>
+              </button>
+              <div class="dropdown-menu dropdown-menu-center dropdown-menu-up" id="heroNewMenu" role="menu" hidden>
+                <button class="menu-item" role="menuitem" data-action="create-later">
+                  <span class="material-symbols-outlined">link</span>
+                  <span>Buat rapat untuk nanti</span>
+                </button>
+                <button class="menu-item" role="menuitem" data-action="start-instant">
+                  <span class="material-symbols-outlined">add</span>
+                  <span>Mulai rapat instan</span>
+                </button>
+                <button class="menu-item" role="menuitem" data-action="schedule">
+                  <span class="material-symbols-outlined">calendar_today</span>
+                  <span>Jadwalkan di Kalender</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Floating Bottom Navbar -->
+    <nav class="bottom-dock" aria-label="Navigasi utama">
+      <div class="dropdown-wrapper">
+        <button
+          id="headerNewBtn"
+          class="dock-pill dock-pill-mint"
+          aria-label="Rapat baru"
+          aria-haspopup="menu"
+          aria-expanded="false"
+        >
+          <span class="material-symbols-outlined">video_call</span>
+          <span>Baru</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-up" id="headerNewMenu" role="menu" hidden>
+          <button class="menu-item" role="menuitem" data-action="create-later">
+            <span class="material-symbols-outlined">link</span>
+            <span>Buat rapat untuk nanti</span>
+          </button>
+          <button class="menu-item" role="menuitem" data-action="start-instant">
+            <span class="material-symbols-outlined">add</span>
+            <span>Mulai rapat instan</span>
+          </button>
+          <button class="menu-item" role="menuitem" data-action="schedule">
+            <span class="material-symbols-outlined">calendar_today</span>
+            <span>Jadwalkan di Kalender</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dropdown-wrapper">
+        <button
+          id="dockJoinBtn"
+          class="dock-pill dock-pill-sky"
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          <span class="material-symbols-outlined">keyboard</span>
+          <span>Gabung</span>
+        </button>
+        <div class="join-popover-up" id="joinPopover" hidden>
+          <div class="join-pill">
+            <span class="material-symbols-outlined join-icon" aria-hidden="true">keyboard</span>
+            <input
+              type="text"
+              id="meetingCodeInput"
+              class="join-input"
+              placeholder="Masukkan kode atau link"
+              aria-label="Masukkan kode atau link"
+              autocomplete="off"
+            />
+            <button id="joinBtn" class="join-btn" disabled>Gabung</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="dock-pill dock-pill-neutral" id="settingsBtn" aria-label="Setting" title="Setting">
+        <span class="material-symbols-outlined">settings</span>
+        <span>Setting</span>
+      </button>
+
+      <div class="dropdown-wrapper">
+        <button class="dock-pill dock-pill-neutral dock-pill-profile" id="accountBtn" aria-label="Profil" aria-haspopup="menu">
+          <span class="dock-avatar-ring">
+            <span class="dock-avatar-circle" id="dockAvatarCircle">D</span>
+          </span>
+          <span>Profil</span>
+        </button>
+        <div class="account-popover account-popover-up" id="accountPopover" hidden>
+          <div class="account-email" id="profileGmailText">damar.adi@gmail.com</div>
+          <div class="profile-avatar-wrap">
+            <div class="account-avatar-lg" id="profileAvatarLg">D</div>
+            <label class="avatar-upload-badge" title="Ubah foto profil">
+              <span class="material-symbols-outlined">photo_camera</span>
+              <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="profile-name-row" id="profileNameDisplayRow">
+            <span class="account-greeting" id="profileNameText">damar adi</span>
+            <button type="button" class="icon-btn-xs" id="editProfileNameBtn" title="Ubah nama pengguna" aria-label="Ubah nama pengguna">
+              <span class="material-symbols-outlined">edit</span>
+            </button>
+          </div>
+          <form class="profile-name-edit-row" id="profileNameEditForm" hidden>
+            <input type="text" id="profileNameInput" class="profile-name-input" placeholder="Nama pengguna" required />
+            <button type="submit" class="profile-save-btn">Simpan</button>
+          </form>
+          <div class="profile-role-group" id="profileRoleGroup" role="group" aria-label="Peran akun">
+            <button type="button" class="profile-role-btn active" data-role="pengajar">Pengajar</button>
+            <button type="button" class="profile-role-btn" data-role="siswa">Siswa</button>
+          </div>
+          <button type="button" class="logout-btn" id="logoutBtn">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Keluar</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== MEETING ROOM VIEW ==================== -->
+  <div id="meetingRoomView" class="meeting-room" hidden>
+    <!-- Top Overlay Bar -->
+    <div class="room-top-bar">
+      <div class="room-info-left">
+        <span id="roomClock">09.25</span>
+        <span class="room-divider">|</span>
+        <span id="roomCodeLabel">vkr-wbsc-sox</span>
+        <span class="rec-badge" id="recBadge" hidden>● REC</span>
+        <button class="room-icon-sm" id="roomInfoTopBtn" title="Detail rapat" aria-label="Detail rapat">
+          <span class="material-symbols-outlined">info</span>
+        </button>
+      </div>
+
+      <div class="room-info-right">
+        <button class="room-people-pill" id="roomPeoplePillBtn" title="Orang">
+          <span class="room-mini-avatar">D</span>
+          <span id="roomPeopleCount">1</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Stage & Side Panel -->
+    <div class="room-stage-layout">
+      <div class="room-stage" id="roomStage">
+        <!-- Presentation Screen Tile (Shown during Share Screen) -->
+        <div class="presentation-tile" id="presentationTile" hidden>
+          <div class="screen-share-banner" id="screenShareBanner">
+            <span>Anda sedang membagikan layar ke semua orang</span>
+            <button id="stopShareBtn" class="stop-share-btn">Hentikan berbagi</button>
+          </div>
+          <div class="presentation-preview">
+            <span class="material-symbols-outlined presentation-icon">present_to_all</span>
+            <div class="presentation-title">Layar Presentasi Aktif</div>
+            <div class="presentation-sub">Tampilan presentasi otomatis menyesuaikan perangkat peserta</div>
+          </div>
+        </div>
+
+        <!-- Dynamic Video Grid (Adapts borders & columns by participant count) -->
+        <div class="video-grid" id="videoGrid" data-count="1">
+          <div class="video-tile" id="videoTile">
+            <div class="sign-detect-badge" id="signDetectBadge" hidden>
+              <span class="bisindo-live-dot"></span>
+              <span>AI Isyarat Dual-Model Aktif</span>
+            </div>
+            <video id="camVideo" class="cam-video" autoplay muted playsinline></video>
+            <canvas id="signOverlayCanvas" class="sign-overlay-canvas" hidden></canvas>
+            <div class="video-tile-overlay-pill">
+              <button class="tile-overlay-btn" title="Bingkai ulang" id="reframeBtn">
+                <span class="material-symbols-outlined">crop_free</span>
+              </button>
+              <button class="tile-overlay-btn" title="Latar belakang dan efek" id="effectsTileBtn">
+                <span class="material-symbols-outlined">auto_fix_high</span>
+              </button>
+              <button class="tile-overlay-btn" title="Opsi lainnya" id="tileMoreBtn">
+                <span class="material-symbols-outlined">more_vert</span>
+              </button>
+            </div>
+
+            <div class="video-avatar-fallback" id="videoAvatarFallback" hidden>
+              <div class="video-avatar-big">D</div>
+            </div>
+
+            <div class="tile-bottom-label">
+              <span class="material-symbols-outlined tile-mute-badge" id="tileMuteBadge" hidden>mic_off</span>
+              <span>damar adi</span>
+              <span class="hand-raised-pill" id="handRaisedBadge" hidden>
+                <span class="material-symbols-outlined">back_hand</span> Tangan diangkat
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Captions Bar (Running Subtitle) -->
+        <div class="live-captions-bar" id="liveCaptionsBar" hidden>
+          <span class="caption-speaker" id="captionSpeaker">damar adi:</span>
+          <span class="caption-text" id="captionText">Teks otomatis aktif — berbicara untuk melihat subtitle langsung.</span>
+        </div>
+
+        <!-- Floating Reactions Bar -->
+        <div class="reactions-popover" id="reactionsPopover" hidden>
+          <button class="emoji-btn" data-emoji="💖">💖</button>
+          <button class="emoji-btn" data-emoji="👍">👍</button>
+          <button class="emoji-btn" data-emoji="🎉">🎉</button>
+          <button class="emoji-btn" data-emoji="👏">👏</button>
+          <button class="emoji-btn" data-emoji="😂">😂</button>
+          <button class="emoji-btn" data-emoji="😮">😮</button>
+          <button class="emoji-btn" data-emoji="😢">😢</button>
+          <button class="emoji-btn" data-emoji="🤔">🤔</button>
+        </div>
+      </div>
+
+      <!-- Right Side Panel (Chat / People / Activities / Details / Effects) -->
+      <aside class="room-side-panel" id="roomSidePanel" hidden>
+        <div class="side-panel-header">
+          <h3 id="sidePanelTitle">Pesan dalam panggilan</h3>
+          <button class="icon-btn" id="closeSidePanelBtn" aria-label="Tutup panel">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <!-- Details Panel Body -->
+        <div id="panelDetailsBody" class="side-panel-body" hidden>
+          <div class="details-label">Info akses</div>
+          <div class="details-link" id="detailsRoomLink">voksya.app/kelas/vkr-wbsc-sox</div>
+          <button class="copy-info-btn" id="copyDetailsLinkBtn">
+            <span class="material-symbols-outlined">content_copy</span>
+            <span>Salin info akses</span>
+          </button>
+        </div>
+
+        <!-- Effects Panel Body -->
+        <div id="panelEffectsBody" class="side-panel-body" hidden>
+          <div class="people-section-label">BURAM &amp; LATAR BELAKANG</div>
+          <div class="effects-grid">
+            <button class="effect-card active" data-bg="#000000">Tanpa efek</button>
+            <button class="effect-card" data-bg="linear-gradient(135deg, #1e3a5f, #0f172a)">Blur ringan</button>
+            <button class="effect-card" data-bg="linear-gradient(135deg, #2b1055, #7597de)">Studio</button>
+            <button class="effect-card" data-bg="linear-gradient(135deg, #134e5e, #71b280)">Alam</button>
+          </div>
+        </div>
+
+        <!-- Chat Panel Body -->
+        <div id="panelChatBody" class="side-panel-body">
+          <div class="chat-notice">
+            Pesan hanya dapat dilihat oleh orang-orang yang ada di panggilan dan akan dihapus saat panggilan berakhir.
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <form class="chat-input-row" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Kirim pesan" autocomplete="off" />
+            <button type="submit" class="icon-btn" aria-label="Kirim">
+              <span class="material-symbols-outlined">send</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- People Panel Body -->
+        <div id="panelPeopleBody" class="side-panel-body" hidden>
+          <div class="people-header-row">
+            <div class="people-section-label" id="peopleCountLabel">DI DALAM KELAS (1)</div>
+          </div>
+          <div id="peopleListContainer" class="people-list-container">
+            <div class="person-row">
+              <span class="avatar-circle small">D</span>
+              <div class="person-info">
+                <div class="person-name">damar adi (Anda)</div>
+                <div class="person-role">Penyelenggara rapat</div>
+              </div>
+              <span class="material-symbols-outlined person-mic-icon">mic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activities Panel Body -->
+        <div id="panelActivitiesBody" class="side-panel-body" hidden>
+          <div class="activity-card">
+            <span class="material-symbols-outlined">workspaces</span>
+            <div>
+              <div class="activity-title">Ruang diskusi</div>
+              <div class="activity-desc">Bagi peserta ke grup yang lebih kecil</div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <span class="material-symbols-outlined">poll</span>
+            <div>
+              <div class="activity-title">Jajak pendapat</div>
+              <div class="activity-desc">Buat pertanyaan cepat untuk peserta</div>
+            </div>
+          </div>
+          <div class="activity-card">
+            <span class="material-symbols-outlined">quiz</span>
+            <div>
+              <div class="activity-title">Tanya Jawab</div>
+              <div class="activity-desc">Beri peserta cara mudah bertanya</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Host Controls Panel Body -->
+        <div id="panelHostBody" class="side-panel-body" hidden>
+          <div class="host-row">
+            <div>
+              <div class="host-title">Pengelolaan penyelenggara</div>
+              <div class="host-desc">Izinkan akses kontrol moderasi rapat</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+          <div class="host-row">
+            <div>
+              <div class="host-title">Bagikan layar</div>
+              <div class="host-desc">Izinkan peserta membagikan layar</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+          <div class="host-row">
+            <div>
+              <div class="host-title">Kirim pesan chat</div>
+              <div class="host-desc">Izinkan peserta mengirim pesan</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Floating Control Bars -->
+    <div class="room-bottom-bar">
+      <div class="room-bottom-spacer" aria-hidden="true"></div>
+
+      <!-- Center Controls Pill -->
+      <div class="room-pill-controls">
+        <div class="split-ctrl dropdown-wrapper">
+          <button class="split-arrow" id="audioMenuBtn" title="Setelan audio" aria-haspopup="menu" aria-expanded="false">
+            <span class="material-symbols-outlined">more_horiz</span>
+          </button>
+          <button class="ctrl-circle-btn" id="micToggleBtn" title="Nonaktifkan mikrofon" aria-pressed="false">
+            <span class="material-symbols-outlined">mic</span>
+          </button>
+
+          <!-- Quick Audio Settings Popover -->
+          <div class="room-quick-popover" id="audioQuickMenu" role="menu" hidden>
+            <div class="quick-pop-section">
+              <div class="quick-pop-label">
+                <span class="material-symbols-outlined">mic</span>
+                <span>Mikrofon</span>
+              </div>
+              <button class="quick-pop-option active" data-group="mic" role="menuitemradio" aria-checked="true">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Microphone Array (Realtek(R) Audio)</span>
+              </button>
+              <button class="quick-pop-option" data-group="mic" role="menuitemradio" aria-checked="false">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Default - Headset Microphone</span>
+              </button>
+            </div>
+            <hr class="room-menu-divider" />
+            <div class="quick-pop-section">
+              <div class="quick-pop-label">
+                <span class="material-symbols-outlined">volume_up</span>
+                <span>Pengeras suara</span>
+              </div>
+              <button class="quick-pop-option active" data-group="speaker" role="menuitemradio" aria-checked="true">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Speakers (Realtek(R) Audio)</span>
+              </button>
+              <button class="quick-pop-option" data-group="speaker" role="menuitemradio" aria-checked="false">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Headphones (Stereo)</span>
+              </button>
+            </div>
+            <hr class="room-menu-divider" />
+            <button class="room-menu-item" id="quickAudioMoreSettings">
+              <span class="material-symbols-outlined">settings</span>
+              <span>Setelan audio lainnya</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="split-ctrl dropdown-wrapper">
+          <button class="split-arrow" id="videoMenuBtn" title="Setelan video" aria-haspopup="menu" aria-expanded="false">
+            <span class="material-symbols-outlined">keyboard_arrow_up</span>
+          </button>
+          <button class="ctrl-circle-btn" id="camToggleBtn" title="Nonaktifkan kamera" aria-pressed="false">
+            <span class="material-symbols-outlined">videocam</span>
+          </button>
+
+          <!-- Quick Video Settings Popover -->
+          <div class="room-quick-popover" id="videoQuickMenu" role="menu" hidden>
+            <div class="quick-pop-section">
+              <div class="quick-pop-label">
+                <span class="material-symbols-outlined">videocam</span>
+                <span>Kamera</span>
+              </div>
+              <button class="quick-pop-option active" data-group="camera" role="menuitemradio" aria-checked="true">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Integrated Webcam (HD)</span>
+              </button>
+              <button class="quick-pop-option" data-group="camera" role="menuitemradio" aria-checked="false">
+                <span class="material-symbols-outlined quick-check">check</span>
+                <span>Kamera Virtual</span>
+              </button>
+            </div>
+            <hr class="room-menu-divider" />
+            <button class="room-menu-item" id="quickVideoEffectsBtn">
+              <span class="material-symbols-outlined">auto_fix_high</span>
+              <span>Latar belakang dan efek</span>
+            </button>
+            <button class="room-menu-item" id="quickVideoMoreSettings">
+              <span class="material-symbols-outlined">settings</span>
+              <span>Setelan video lainnya</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="ctrl-circle-btn" id="shareScreenBtn" title="Bagikan layar">
+          <span class="material-symbols-outlined">present_to_all</span>
+        </button>
+
+        <button class="ctrl-circle-btn" id="reactionsBtn" title="Kirim reaksi">
+          <span class="material-symbols-outlined">sentiment_satisfied</span>
+        </button>
+
+        <button class="ctrl-circle-btn" id="captionsBtn" title="Teks dan terjemahan" aria-pressed="false">
+          <span class="material-symbols-outlined">closed_caption</span>
+        </button>
+
+        <button class="ctrl-circle-btn" id="bisindoToggleBtn" title="Deteksi Bahasa Isyarat ke Teks" aria-pressed="false">
+          <span class="material-symbols-outlined">sign_language</span>
+        </button>
+
+        <button class="ctrl-circle-btn" id="raiseHandBtn" title="Angkat tangan" aria-pressed="false">
+          <span class="material-symbols-outlined">back_hand</span>
+        </button>
+
+        <div class="dropdown-wrapper">
+          <button class="ctrl-circle-btn" id="roomMoreBtn" title="Opsi lainnya" aria-haspopup="menu">
+            <span class="material-symbols-outlined">more_vert</span>
+          </button>
+          <div class="room-more-menu" id="roomMoreMenu" role="menu" hidden>
+            <button class="room-menu-item" role="menuitem" id="roomRecordItem"><span class="material-symbols-outlined">radio_button_checked</span><span>Merekam</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomLayoutItem"><span class="material-symbols-outlined">grid_view</span><span>Sesuaikan tampilan</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomFullscreenItem"><span class="material-symbols-outlined">fullscreen</span><span>Layar penuh</span></button>
+            <hr class="room-menu-divider" />
+            <button class="room-menu-item" role="menuitem" id="roomMenuReactionsItem"><span class="material-symbols-outlined">sentiment_satisfied</span><span>Kirim reaksi</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomMenuChatItem"><span class="material-symbols-outlined">chat_bubble</span><span>Pesan dalam panggilan</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomMenuActivitiesItem"><span class="material-symbols-outlined">category</span><span>Alat rapat</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomMenuHostItem"><span class="material-symbols-outlined">admin_panel_settings</span><span>Kontrol penyelenggara</span></button>
+            <button class="room-menu-item" role="menuitem" id="roomEffectsMenuItem"><span class="material-symbols-outlined">auto_fix_high</span><span>Latar belakang dan efek</span></button>
+            <hr class="room-menu-divider" />
+            <button class="room-menu-item" role="menuitem" id="roomOpenSettingsItem">
+              <span class="material-symbols-outlined">settings</span>
+              <span>Setelan</span>
+            </button>
+          </div>
+        </div>
+
+        <button class="end-call-pill" id="leaveCallBtn" title="Tutup panggilan">
+          <span class="material-symbols-outlined">call_end</span>
+        </button>
+      </div>
+
+      <!-- Right Utility Pill -->
+      <div class="room-pill-utils">
+        <button class="util-icon-btn" id="toggleChatBtn" title="Chat dengan semua orang">
+          <span class="material-symbols-outlined">chat_bubble</span>
+        </button>
+        <button class="util-icon-btn" id="toggleActivitiesBtn" title="Alat rapat">
+          <span class="material-symbols-outlined">category</span>
+        </button>
+        <button class="util-icon-btn" id="toggleHostBtn" title="Kontrol penyelenggara">
+          <span class="material-symbols-outlined">admin_panel_settings</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- "Berikut info akses Anda" Modal -->
+  <div id="linkModalBackdrop" class="modal-backdrop" hidden>
+    <div class="link-modal" role="dialog" aria-modal="true" aria-labelledby="linkModalTitle">
+      <div class="link-modal-header">
+        <h2 id="linkModalTitle">Berikut info akses Anda</h2>
+        <button class="icon-btn" id="closeLinkModalBtn" aria-label="Tutup dialog">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <p class="link-modal-desc">
+        Kirimkan link ini kepada orang yang ingin diajak rapat. Pastikan untuk menyimpannya agar Anda juga dapat menggunakannya nanti.
+      </p>
+      <div class="link-copy-box">
+        <span id="generatedMeetLink">voksya.app/kelas/xgq-tvbd-xab</span>
+        <button class="icon-btn" id="copyMeetLinkBtn" title="Salin link" aria-label="Salin link">
+          <span class="material-symbols-outlined">content_copy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings ("Setelan") Modal -->
+  <div id="settingsModalBackdrop" class="modal-backdrop" hidden>
+    <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+      <aside class="settings-sidebar">
+        <h2 id="settingsModalTitle" class="settings-title">Setelan</h2>
+        <nav class="settings-tabs" role="tablist">
+          <button class="settings-tab active" data-settings-tab="audio" role="tab" aria-selected="true">
+            <span class="material-symbols-outlined">speaker</span>
+            <span>Audio</span>
+          </button>
+          <button class="settings-tab" data-settings-tab="video" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined">videocam</span>
+            <span>Video</span>
+          </button>
+          <button class="settings-tab" data-settings-tab="general" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Umum</span>
+          </button>
+          <button class="settings-tab" data-settings-tab="captions" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined">closed_caption</span>
+            <span>Teks</span>
+          </button>
+          <button class="settings-tab" data-settings-tab="reactions" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined">sentiment_satisfied</span>
+            <span>Reaksi</span>
+          </button>
+        </nav>
+      </aside>
+
+      <div class="settings-content">
+        <button class="icon-btn settings-close-btn" id="closeSettingsBtn" aria-label="Tutup dialog">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+
+        <!-- Audio Tab -->
+        <div class="settings-panel" id="settingsTab-audio">
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="micSelect">Mikrofon</label>
+            <div class="setting-control-row">
+              <select id="micSelect" class="setting-select">
+                <option>Microphone Array (Realtek(R) Audio)</option>
+                <option>Default - Headset Microphone</option>
+              </select>
+              <span class="audio-meter-dot" title="Level audio aktif">•••</span>
+            </div>
+          </div>
+
+          <div class="setting-toggle-row">
+            <div>
+              <div class="setting-row-title">Suara studio</div>
+              <div class="setting-row-desc">Memfilter suara dari mikrofon yang bukan merupakan ucapan</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-toggle-row">
+            <div>
+              <div class="setting-row-title">Tekan untuk bicara</div>
+              <div class="setting-row-desc">Tekan lama tombol spasi untuk membunyikan mikrofon Anda</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="speakerSelect">Pengeras Suara</label>
+            <div class="setting-control-row">
+              <select id="speakerSelect" class="setting-select">
+                <option>Speakers (Realtek(R) Audio)</option>
+                <option>Headphones (Stereo)</option>
+              </select>
+              <button class="test-speaker-btn" id="testSpeakerBtn">Tes</button>
+            </div>
+          </div>
+
+          <div class="setting-expand-row" id="callControlsExpandBtn">
+            <span class="setting-blue-label">Kontrol panggilan</span>
+            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+          </div>
+          <div id="callControlsExtra" class="setting-row-desc" hidden>
+            Gunakan kontrol penyelenggara di ruang rapat untuk membatasi berbagi layar dan pesan chat peserta.
+          </div>
+        </div>
+
+        <!-- Video Tab -->
+        <div class="settings-panel" id="settingsTab-video" hidden>
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="camSelect">Kamera</label>
+            <select id="camSelect" class="setting-select">
+              <option>Integrated Webcam (HD)</option>
+              <option>Kamera Virtual</option>
+            </select>
+          </div>
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="sendResSelect">Resolusi pengiriman (maksimum)</label>
+            <select id="sendResSelect" class="setting-select">
+              <option>Otomatis</option>
+              <option>Definisi tinggi (720p)</option>
+              <option>Definisi standar (360p)</option>
+            </select>
+          </div>
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="recvResSelect">Resolusi penerimaan (maksimum)</label>
+            <select id="recvResSelect" class="setting-select">
+              <option>Otomatis</option>
+              <option>Definisi tinggi (720p)</option>
+              <option>Hanya audio</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- General Tab -->
+        <div class="settings-panel" id="settingsTab-general" hidden>
+          <div class="setting-toggle-row">
+            <div>
+              <div class="setting-row-title">Kirim diagnostik tambahan</div>
+              <div class="setting-row-desc">Bantu tingkatkan kualitas panggilan video</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+          <div class="setting-toggle-row">
+            <div>
+              <div class="setting-row-title">Biarkan layar tetap menyala saat rapat</div>
+              <div class="setting-row-desc">Cegah perangkat masuk ke mode tidur</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Captions Tab -->
+        <div class="settings-panel" id="settingsTab-captions" hidden>
+          <div class="setting-field-group">
+            <label class="setting-blue-label" for="captionLangSelect">Bahasa kelas</label>
+            <select id="captionLangSelect" class="setting-select">
+              <option>Indonesia</option>
+              <option>English</option>
+              <option>Bahasa Melayu</option>
+            </select>
+          </div>
+          <div class="setting-field-group">
+            <label class="setting-blue-label">Ukuran teks subtitle</label>
+            <div class="caption-size-group" id="captionSizeGroup">
+              <button type="button" class="caption-size-btn" data-size="S">S (Kecil)</button>
+              <button type="button" class="caption-size-btn active" data-size="M">M (Sedang)</button>
+              <button type="button" class="caption-size-btn" data-size="L">L (Besar)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reactions Tab -->
+        <div class="settings-panel" id="settingsTab-reactions" hidden>
+          <div class="setting-toggle-row">
+            <div>
+              <div class="setting-row-title">Tampilkan reaksi dari peserta</div>
+              <div class="setting-row-desc">Tampilkan animasi emoji saat peserta mengirim reaksi</div>
+            </div>
+            <label class="m3-switch">
+              <input type="checkbox" checked />
+              <span class="m3-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Schedule Meeting Modal -->
+  <div id="scheduleModalBackdrop" class="modal-backdrop" hidden>
+    <div class="link-modal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle">
+      <div class="link-modal-header">
+        <h2 id="scheduleModalTitle">Jadwalkan rapat</h2>
+        <button class="icon-btn" id="closeScheduleModalBtn" aria-label="Tutup dialog">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <form id="scheduleForm" class="schedule-form">
+        <input type="text" id="scheduleTitleInput" class="modal-input" placeholder="Tambahkan judul rapat" required />
+        <input type="time" id="scheduleTimeInput" class="modal-input" value="10:00" required />
+        <button type="submit" class="save-notes-btn">Simpan jadwal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="sign-detector.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

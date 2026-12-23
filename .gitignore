@@ -1,0 +1,24 @@
+# Python virtual environment & caches
+ml/.venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+
+# Large local MediaPipe task bundles & raw training datasets (not needed on static web hosting)
+ml/*.task
+ml/data/raw_videos/
+ml/data/processed/*.npz
+ml/data/live/
+ml/checkpoints/
+ml/.cert/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,14 @@
+[build]
+  publish = "UI"
+  command = ""
+
+[[redirects]]
+  from = "/kelas/*"
+  to = "/index.html?kelas=:splat"
+  status = 200
+
+[[headers]]
+  for = "/models/*.onnx"
+  [headers.values]
+    Content-Type = "application/octet-stream"
+    Cache-Control = "public, max-age=3600, must-revalidate"
