@@ -1050,13 +1050,18 @@ function updateCaptionsVisibility() {
 async function startLiveSubtitles() {
   const session = getSession();
   const speakerName = session?.displayName || "Pengajar";
-  captionSpeakerEl.textContent = `${speakerName}:`;
-  captionTextEl.textContent = "Meminta izin mikrofon…";
+  const signActive = bisindoToggleBtn.classList.contains("is-active");
+  if (!signActive) {
+    captionSpeakerEl.textContent = "Subtitle:";
+    captionTextEl.textContent = "Menampilkan suara peserta lain…";
+  }
   speechFatalError = false;
 
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRec) {
-    captionTextEl.textContent = "Browser tidak mendukung SpeechRecognition (gunakan Google Chrome).";
+    if (!signActive) {
+      captionTextEl.textContent = "Browser ini tidak mendukung pengiriman subtitle suara (gunakan Google Chrome).";
+    }
     return;
   }
 
@@ -1068,13 +1073,14 @@ async function startLiveSubtitles() {
       });
       micTest.getTracks().forEach((t) => t.stop());
     } catch {
-      captionTextEl.textContent = "Izin mikrofon ditolak. Aktifkan izin mikrofon di browser Anda.";
+      if (!signActive) {
+        captionTextEl.textContent = "Izin mikrofon ditolak — suara Anda tidak dikirim ke peserta lain.";
+      }
       return;
     }
   }
 
   if (!captionsBtn.classList.contains("is-active")) return;
-  captionTextEl.textContent = "Mendengarkan…";
 
   const langMap = { Indonesia: "id-ID", English: "en-US", "Bahasa Melayu": "ms-MY" };
   const selectedLang = langMap[document.getElementById("captionLangSelect")?.value] || "id-ID";
@@ -1092,7 +1098,6 @@ async function startLiveSubtitles() {
       let interim = "";
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const res = event.results[i];
-        // Pick highest-confidence alternative when available
         let best = res[0];
         for (let j = 1; j < res.length; j++) {
           if (res[j].confidence > best.confidence) best = res[j];
@@ -1113,9 +1118,8 @@ async function startLiveSubtitles() {
 
       const display = (interim.trim() || lastFinal).trim();
       if (display) {
+        // Kirim suara kita hanya ke layar peserta lain (tidak menampilkan suara sendiri di layar kita)
         const clipped = display.length > 140 ? `…${display.slice(-138)}` : display;
-        captionSpeakerEl.textContent = `${speakerName}:`;
-        captionTextEl.textContent = clipped;
         window.VoksyaRealtime?.broadcastCaption({ speaker: speakerName, text: clipped, source: "speech" });
       }
     };
@@ -1133,20 +1137,18 @@ async function startLiveSubtitles() {
       if (e.error === "no-speech" || e.error === "aborted") return;
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         speechFatalError = true;
-        captionTextEl.textContent = "Izin mikrofon ditolak. Aktifkan mikrofon di pengaturan browser.";
+        showToast("Izin mikrofon ditolak di browser.");
       } else if (e.error === "network") {
         speechFatalError = true;
-        captionTextEl.textContent = "Speech-to-Text Chrome membutuhkan koneksi internet.";
+        showToast("Speech-to-Text membutuhkan koneksi internet.");
       } else if (e.error === "audio-capture") {
         speechFatalError = true;
-        captionTextEl.textContent = "Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.";
-      } else {
-        captionTextEl.textContent = `Kendala STT: ${e.error}`;
+        showToast("Mikrofon tidak ditemukan atau sedang dipakai aplikasi lain.");
       }
     };
     speechRec.start();
   } catch {
-    captionTextEl.textContent = "Tidak dapat memulai mikrofon Speech-to-Text.";
+    showToast("Tidak dapat memulai mikrofon Speech-to-Text.");
   }
 }
 
@@ -1172,39 +1174,53 @@ async function startSignDetection() {
   let composedTokens = [];
   let lastWord = "";
   let lastWordAt = 0;
+  let handsVisible = false;
   let sentenceClearTimer = null;
+  const MAX_CAPTION_LEN = 140;
 
-  function appendSignToken(rawGloss) {
-    const now = Date.now();
-    const token = rawGloss.replace(/_/g, " ").trim();
-    if (!token || token === "diam") return;
-    if (token === lastWord && now - lastWordAt < 1500) return;
-
-    if (now - lastWordAt > 5000) composedTokens = [];
-
-    if (token.length === 1 && composedTokens.length > 0 && composedTokens[composedTokens.length - 1].isLetter) {
-      composedTokens[composedTokens.length - 1].text += token;
-    } else {
-      composedTokens.push({ text: token, isLetter: token.length === 1 });
-    }
-
-    lastWord = token;
-    lastWordAt = now;
-    const sentence = composedTokens.map((t) => t.text).join(" ");
-    const clipped = sentence.length > 140 ? `…${sentence.slice(-138)}` : sentence;
-    captionSpeakerEl.textContent = `${speakerName}:`;
-    captionTextEl.textContent = clipped;
-    window.VoksyaRealtime?.broadcastCaption({ speaker: speakerName, text: clipped, source: "sign" });
-
-    // Hapus kalimat otomatis setelah 5 detik tanpa isyarat baru
+  function scheduleClearIfHandsDown() {
     clearTimeout(sentenceClearTimer);
+    if (handsVisible) return;
     sentenceClearTimer = setTimeout(() => {
+      if (handsVisible) return;
       composedTokens = [];
       lastWord = "";
       if (bisindoToggleBtn.classList.contains("is-active")) {
         captionTextEl.textContent = "Siap — lakukan isyarat di depan kamera…";
       }
-    }, 5000);
+    }, 8000);
+  }
+
+  function appendSignToken(rawGloss) {
+    const now = Date.now();
+    const token = rawGloss.replace(/_/g, " ").trim();
+    if (!token || token === "diam") return;
+    if (token === lastWord && now - lastWordAt < 1200) return;
+
+    clearTimeout(sentenceClearTimer);
+
+    const isLetter = token.length === 1;
+    if (isLetter && composedTokens.length > 0 && composedTokens[composedTokens.length - 1].isLetter) {
+      composedTokens[composedTokens.length - 1].text += token;
+    } else {
+      composedTokens.push({ text: token, isLetter });
+    }
+
+    // Jika teks sudah penuh, mulai rangkaian teks baru dari token terbaru
+    let sentence = composedTokens.map((t) => t.text).join(" ");
+    if (sentence.length > MAX_CAPTION_LEN) {
+      composedTokens = [{ text: token, isLetter }];
+      sentence = token;
+    }
+
+    lastWord = token;
+    lastWordAt = now;
+    captionSpeakerEl.textContent = `${speakerName}:`;
+    captionTextEl.textContent = sentence;
+    window.VoksyaRealtime?.broadcastCaption({ speaker: speakerName, text: sentence, source: "sign" });
+
+    // Jangan hapus selama tangan masih di depan kamera
+    if (!handsVisible) scheduleClearIfHandsDown();
   }
 
   if (window.VoksyaSignDetector && camVideoEl) {
@@ -1219,6 +1235,14 @@ async function startSignDetection() {
           if (badgeText) badgeText.textContent = statusText;
           if (statusText.includes("Aktif") && composedTokens.length === 0) {
             captionTextEl.textContent = "Siap — lakukan isyarat di depan kamera…";
+          }
+        },
+        onHandsPresence: (isPresent) => {
+          handsVisible = isPresent;
+          if (isPresent) {
+            clearTimeout(sentenceClearTimer);
+          } else if (composedTokens.length > 0) {
+            scheduleClearIfHandsDown();
           }
         },
         onHandsDetected: () => {
