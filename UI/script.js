@@ -649,6 +649,8 @@ async function enterMeetingRoom(rawCode = "") {
   meetingRoomView.hidden = false;
   closeAllPopovers();
   if (!camOff) await startCamera();
+  // Preload model MediaPipe + ONNX di background agar tombol Bahasa Isyarat instan tanpa delay
+  window.VoksyaSignDetector?.preload?.();
 
   try {
     const u = new URL(window.location.href);
@@ -1065,27 +1067,13 @@ async function startLiveSubtitles() {
     return;
   }
 
-  const hasLiveAudio = camStream?.getAudioTracks().some((t) => t.readyState === "live");
-  if (!hasLiveAudio && navigator.mediaDevices?.getUserMedia) {
-    try {
-      const micTest = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-      });
-      micTest.getTracks().forEach((t) => t.stop());
-    } catch {
-      if (!signActive) {
-        captionTextEl.textContent = "Izin mikrofon ditolak — suara Anda tidak dikirim ke peserta lain.";
-      }
-      return;
-    }
-  }
-
   if (!captionsBtn.classList.contains("is-active")) return;
 
   const langMap = { Indonesia: "id-ID", English: "en-US", "Bahasa Melayu": "ms-MY" };
   const selectedLang = langMap[document.getElementById("captionLangSelect")?.value] || "id-ID";
 
   let lastFinal = "";
+  let sentNoticeTimer = null;
 
   try {
     speechRec = new SpeechRec();
@@ -1118,9 +1106,18 @@ async function startLiveSubtitles() {
 
       const display = (interim.trim() || lastFinal).trim();
       if (display) {
-        // Kirim suara kita hanya ke layar peserta lain (tidak menampilkan suara sendiri di layar kita)
+        // Kirim suara kita hanya ke layar peserta lain (tidak menampilkan teks suara sendiri di layar kita)
         const clipped = display.length > 140 ? `…${display.slice(-138)}` : display;
         window.VoksyaRealtime?.broadcastCaption({ speaker: speakerName, text: clipped, source: "speech" });
+        if (!bisindoToggleBtn.classList.contains("is-active") && captionSpeakerEl.textContent === "Subtitle:") {
+          captionTextEl.textContent = "Suara Anda terdeteksi & terkirim ke peserta lain…";
+          clearTimeout(sentNoticeTimer);
+          sentNoticeTimer = setTimeout(() => {
+            if (captionsBtn.classList.contains("is-active") && captionSpeakerEl.textContent === "Subtitle:") {
+              captionTextEl.textContent = "Menampilkan suara peserta lain…";
+            }
+          }, 2200);
+        }
       }
     };
     speechRec.onend = () => {
@@ -1130,7 +1127,7 @@ async function startLiveSubtitles() {
           try {
             speechRec?.start();
           } catch {}
-        }, 250);
+        }, 120);
       }
     };
     speechRec.onerror = (e) => {
